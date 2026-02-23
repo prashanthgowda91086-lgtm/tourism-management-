@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ package.PackageName }} - Wanderlust</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 22px;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 15px;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        .package-header {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .package-hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .package-hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .package-hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 30px;
+        }
+
+        .package-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .package-meta {
+            font-size: 16px;
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .package-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .package-details-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .package-description {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .price-tag {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .btn-book {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .rating-stars {
+            font-size: 24px;
+            color: #ffc107;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .wishlist-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .wishlist-btn.added {
+            background: #667eea;
+            color: white;
+        }
+
+        .reviews-container {
+            margin-top: 40px;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .review-rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-style: italic;
+        }
+
+        .review-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-submit-review {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit-review:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .booking-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-map-marked-alt"></i> Wanderlust</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/search">Search</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="package-header">
+        <div class="container">
+            <div class="package-hero">
+                <img src="{{ package.hero_image_url }}" alt="{{ package.PackageName }}" class="package-hero-image">
+                <div class="package-hero-overlay">
+                    <h1 class="package-title">{{ package.PackageName }}</h1>
+                    <div class="package-meta">
+                        <div class="package-meta-item">
+                            <i class="fas fa-map-pin"></i>
+                            <span>{{ package.PackageLocation }}</span>
+                        </div>
+                        <div class="package-meta-item">
+                            <i class="fas fa-star"></i>
+                            <span>{{ avg_rating }}/5 Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="package-content">
+            <div class="package-details-section">
+                <h2 class="section-title"><i class="fas fa-info-circle"></i> Package Details</h2>
+                <p class="package-description">{{ package.PackageDetails }}</p>
+            </div>
+            
+            <div class="package-details-section">
+                <h2 class="section-title"><i class="fas fa-images"></i> Photo Gallery</h2>
+                <div class="photo-gallery">
+                    {% for image in gallery_images %}
+                    <div class="gallery-item">
+                        <img src="{{ image }}" alt="{{ package.PackageName }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="price-section">
+                <div>
+                    <div style="font-size: 14px; margin-bottom: 5px;">Starting from</div>
+                    <div class="price-tag">₹{{ package.PackagePrice }}</div>
+                </div>
+                <button class="btn-book" onclick="scrollToBooking()">Book Now</button>
+                <button class="wishlist-btn" id="wishlistBtn" onclick="toggleWishlist()">
+                    <i class="fas fa-heart"></i> Add to Wishlist
+                </button>
+            </div>
+
+            <div id="bookingSection" class="package-details-section">
+                <h2 class="section-title"><i class="fas fa-calendar-check"></i> Book This Package</h2>
+                
+                {% if current_user %}
+                <form class="booking-form" method="post" action="/book">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Check-in Date</label>
+                                <input type="date" class="form-control" name="from_date" id="fromDate" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Check-out Date</label>
+                                <input type="date" class="form-control" name="to_date" id="toDate" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" name="full_name" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" name="phone_number" placeholder="Enter 10 digit phone number" pattern="[0-9]{10}" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="user_email" value="{{ current_user }}" readonly required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Number of Guests</label>
+                                <select class="form-control" name="guests" required>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Special Requests (Optional)</label>
+                        <textarea class="form-control" name="comment" rows="3" placeholder="Any special requests?" id="commentField">{{ '' }}</textarea>
+                    </div>
+                    <input type="hidden" name="package_id" value="{{ package.PackageId }}">
+                    <button type="submit" class="btn-submit-review">Proceed to Payment</button>
+                </form>
+                {% else %}
+                <div style="background: #e3f2fd; border-left: 4px solid #667eea; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                    <i class="fas fa-info-circle" style="color: #667eea; margin-right: 10px;"></i>
+                    <strong>Login Required</strong>
+                    <p style="margin-top: 10px; margin-bottom: 0;">You need to be logged in to book this package. Please login to continue.</p>
+                    <a href="/login" class="btn btn-primary" style="margin-top: 15px; background-color: #667eea; border-color: #667eea;">
+                        <i class="fas fa-sign-in-alt"></i> Go to Login
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2024 Wanderlust - Your Journey Begins Here</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function scrollToBooking() {
+            const isLoggedIn = {% if current_user %}true{% else %}false{% endif %};
+            if (!isLoggedIn) {
+                window.location.href = '/login';
+                return;
+            }
+            document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleWishlist() {
+            const isLoggedIn = {% if current_user %}true{% else %}false{% endif %};
+            if (!isLoggedIn) {
+                alert('Please login to add items to your wishlist');
+                window.location.href = '/login';
+                return;
+            }
+            
+            const btn = document.getElementById('wishlistBtn');
+            btn.classList.toggle('added');
+            btn.innerHTML = btn.classList.contains('added') 
+                ? '<i class="fas fa-heart"></i> Saved to Wishlist' 
+                : '<i class="fas fa-heart"></i> Add to Wishlist';
+        }
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        const fromDateInput = document.getElementById('fromDate');
+        const toDateInput = document.getElementById('toDate');
+        
+        if (fromDateInput) {
+            fromDateInput.setAttribute('min', today);
+            fromDateInput.addEventListener('change', function() {
+                toDateInput.setAttribute('min', this.value);
+            });
+        }
+    </script>
+</body>
+</html>
